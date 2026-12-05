@@ -2,6 +2,18 @@
 - [《琅勃拉邦-老挝》](https://app.pj.studio/photop/albums/a/860fe3828bbf4c4e8ce7bb326f0d835a)
 - [《正镶白旗》](https://app.pj.studio/photop/albums/a/e1bc9c1043e84de08f5c8621f0608a1f)
 
+## 2026.11 日本
+![](../images/2026/12/travel53/0.jpg)
+![](../images/2026/12/travel53/1.jpg)
+![](../images/2026/12/travel53/2.jpg)
+![](../images/2026/12/travel53/3.jpg)
+![](../images/2026/12/travel53/4.jpg)
+![](../images/2026/12/travel53/5.jpg)
+![](../images/2026/12/travel53/6.jpg)
+![](../images/2026/12/travel53/7.jpg)
+![](../images/2026/12/travel53/8.jpg)
+![](../images/2026/12/travel53/9.jpg)
+
 ## 2026.11 香格里拉
 ![](../images/2026/11/1/0.jpg)
 ![](../images/2026/11/1/2.jpg)
