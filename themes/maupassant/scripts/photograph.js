@@ -3,6 +3,7 @@
 
 const marked = require('marked');
 const sharp = require('sharp');
+const { existsSync } = require('node:fs');
 const fs = require('node:fs/promises');
 const path = require('node:path');
 const { randomUUID } = require('node:crypto');
@@ -173,10 +174,12 @@ hexo.extend.generator.register('photograph_previews', async function(locals) {
       }
       const cached = path.join(directory, name);
       const route = 'photograph/thumbnails/' + previewRecipe + '/' + name;
+      // Hexo keeps the cache entry when watch mode removes an unused thumbnail.
+      const modified = !cache.findById('public/' + route) || !existsSync(path.join(this.public_dir, route));
       for (const src of job.urls) previews.set(src, this.config.root + route);
       routes.push({
         path: route,
-        data: { modified: !cache.findById('public/' + route), data: () => fs.readFile(cached) }
+        data: { modified, data: () => fs.readFile(cached) }
       });
     }
   };
