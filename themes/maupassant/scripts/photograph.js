@@ -8,7 +8,9 @@ const path = require('node:path');
 const { randomUUID } = require('node:crypto');
 
 // The content hash identifies the original; the recipe identifies its rendering.
-const previewRecipe = '640-q78-' + sharp.versions.sharp;
+const previewSize = 640;
+const jpegQuality = 82;
+const previewRecipe = `${previewSize}-jpeg${jpegQuality}-png-${sharp.versions.sharp}`;
 let previewUrls = new Map();
 
 function readAlbums(page, previews) {
@@ -54,19 +56,23 @@ hexo.extend.helper.register('photograph_albums', function() {
 
 // Cache encoded previews outside source/ and public/ so watch and clean builds
 // can use the same files. Rename only completed images into the shared cache.
-async function ensurePreview(source, cached) {
-  try {
-    await fs.access(cached);
-    return;
-  } catch (err) {
-    if (err.code !== 'ENOENT') throw err;
+async function ensurePreview(source, hash, directory, cachedNames) {
+  for (const name of [hash + '.jpg', hash + '.png']) {
+    if (cachedNames.has(name)) return name;
   }
+
+  const image = sharp(source);
+  const { hasAlpha } = await image.metadata();
+  const name = hash + (hasAlpha ? '.png' : '.jpg');
+  const cached = path.join(directory, name);
   const temp = cached + '.' + randomUUID();
   try {
-    await sharp(source).autoOrient()
-      .resize({ width: 640, height: 640, fit: 'inside', withoutEnlargement: true })
-      .webp({ quality: 78 }).toFile(temp);
+    image.autoOrient().resize({ width: previewSize, height: previewSize, fit: 'inside', withoutEnlargement: true });
+    if (hasAlpha) image.png();
+    else image.jpeg({ quality: jpegQuality });
+    await image.toFile(temp);
     await fs.rename(temp, cached);
+    return name;
   } finally {
     await fs.rm(temp, { force: true });
   }
@@ -102,19 +108,20 @@ hexo.extend.generator.register('photograph_previews', async function(locals) {
     jobs.get(hash).urls.push(src);
   }
   await fs.mkdir(directory, { recursive: true });
+  const cachedNames = new Set(await fs.readdir(directory));
   const routes = [];
   const pending = jobs.entries();
   const worker = async () => {
     for (const [hash, job] of pending) {
-      const name = hash + '.webp';
-      const cached = path.join(directory, name);
-      const route = 'photograph/thumbnails/' + previewRecipe + '/' + name;
+      let name;
       try {
-        await ensurePreview(job.source, cached);
+        name = await ensurePreview(job.source, hash, directory, cachedNames);
       } catch (err) {
         this.log.warn('摄影缩略图生成失败，使用原图 %s: %s', job.urls[0], err.message);
         continue;
       }
+      const cached = path.join(directory, name);
+      const route = 'photograph/thumbnails/' + previewRecipe + '/' + name;
       for (const src of job.urls) previews.set(src, this.config.root + route);
       routes.push({
         path: route,
