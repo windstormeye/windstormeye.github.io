@@ -24,19 +24,31 @@
 #album-shelf {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 36px;
+  gap: 42px;
 }
 
 .category-heading {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
 }
 
 .category-heading h2 {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 14px;
   margin: 0;
-  color: #242321;
-  font: 700 clamp(26px, 2.5vw, 36px)/1.25 "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: #66635e;
+  font: 400 clamp(14px, 1.2vw, 16px)/1.5 "PingFang SC", "Microsoft YaHei", sans-serif;
+  letter-spacing: .12em;
+}
+
+.category-heading h2::after {
+  content: "";
+  flex: 1;
+  border-top: 1px solid #e5e3df;
 }
 
 .album-strip {
@@ -45,7 +57,7 @@
   grid-auto-flow: column;
   grid-auto-columns: calc((100% - var(--album-gap)) / 2);
   gap: var(--album-gap);
-  padding-block: 14px 6px;
+  padding-block: 6px;
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scroll-snap-type: x proximity;
@@ -143,8 +155,8 @@
 }
 
 @media (max-width: 720px) {
-  #album-shelf { gap: 24px; }
-  .album-strip { --album-gap: 12px; padding-block-start: 10px; }
+  #album-shelf { gap: 28px; }
+  .album-strip { --album-gap: 12px; }
   .photograph-library { padding-top: 26px; }
   .album-cover { aspect-ratio: 4 / 3; }
   .album-caption { display: grid; justify-content: start; }
