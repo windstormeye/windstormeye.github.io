@@ -24,7 +24,9 @@ head
     link(rel='stylesheet', type='text/css', href=url_for('lib/purecss/pure-min.css'))
     link(rel='stylesheet', type='text/css', href=url_for('lib/purecss/grids-responsive-min.css'))
     link(rel='stylesheet', href=url_for('lib/font-awesome/css/font-awesome.min.css'))
-    script(type='text/javascript', src=url_for('lib/jquery/jquery.min.js'))
+    block page_styles
+    if page.layout !== 'photograph'
+      script(type='text/javascript', src=url_for('lib/jquery/jquery.min.js'))
     link(rel='icon', sizes='any', href=url_for('favicon.ico'))
     link(rel='apple-touch-icon', href=url_for('apple-touch-icon.png'))
     if config.feed

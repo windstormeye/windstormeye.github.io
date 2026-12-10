@@ -1,0 +1,209 @@
+html.photo-reader-open {
+  overflow: hidden;
+}
+
+.photo-reader {
+  position: fixed;
+  inset: 0;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: transparent;
+  color: #f5f2ed;
+  color-scheme: dark;
+}
+
+.photo-reader::backdrop {
+  background: rgb(10 10 10 / 72%);
+}
+
+.reader-spread {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: clamp(12px, 2.2vh, 24px);
+  box-sizing: border-box;
+  height: 100%;
+  padding: max(env(safe-area-inset-top), clamp(12px, 3vh, 32px))
+           max(env(safe-area-inset-right), clamp(12px, 4vw, 72px))
+           max(env(safe-area-inset-bottom), clamp(10px, 2vh, 24px))
+           max(env(safe-area-inset-left), clamp(12px, 4vw, 72px));
+  background: #191917;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .photo-reader[open] .reader-spread,
+  .reader-frame img {
+    animation: reader-fade-in 160ms ease-out;
+  }
+  @keyframes reader-fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+}
+
+.reader-heading,
+.reader-caption,
+.reader-controls {
+  display: flex;
+  align-items: center;
+}
+
+.reader-heading {
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.reader-caption {
+  flex-wrap: wrap;
+  gap: 3px 16px;
+}
+
+.reader-caption h2 {
+  margin: 0;
+  font: 500 clamp(20px, 2.2vw, 31px)/1.3 Georgia, "Songti SC", SimSun, serif;
+  letter-spacing: .035em;
+}
+
+.reader-date,
+.reader-position,
+.reader-stage p {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .04em;
+  color: #c0beb7;
+}
+
+.reader-heading button,
+.reader-controls button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  box-sizing: border-box;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  font: 22px/1 system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.photo-reader button:disabled {
+  opacity: .28;
+  cursor: default;
+}
+
+.photo-reader button:focus-visible {
+  outline: 2px solid #eee7d5;
+  outline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .reader-heading button:hover,
+  .reader-controls button:enabled:hover { color: #d2c4ab; }
+}
+
+.reader-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, max(190px, calc((100% - 48px) / 5))), 1fr));
+  gap: 12px;
+  align-content: start;
+  min-height: 0;
+  padding: 5px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.reader-thumb {
+  display: block;
+  min-width: 0;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  border: 0;
+  padding: 0;
+  background: #252523;
+  color: #c0beb7;
+  cursor: pointer;
+}
+
+.reader-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.reader-stage,
+.reader-frame {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+}
+
+.reader-stage {
+  overflow: hidden;
+  touch-action: pan-y pinch-zoom;
+}
+
+.reader-frame {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+}
+
+.reader-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  object-fit: contain;
+  user-select: none;
+}
+
+.reader-stage p {
+  position: absolute;
+  top: 50%;
+  inset-inline: 0;
+  width: fit-content;
+  margin: 0 auto;
+  transform: translateY(-50%);
+  text-align: center;
+}
+
+.reader-footer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-top: 10px;
+  border-top: 1px solid #3e3e39;
+}
+
+.reader-controls {
+  gap: 10px;
+}
+
+.reader-position {
+  min-width: 7ch;
+  text-align: center;
+}
+
+.photo-reader [hidden] {
+  display: none;
+}
+
+@media (max-width: 540px) {
+  .reader-caption { display: grid; }
+  .reader-spread { gap: 10px; }
+  .reader-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+}

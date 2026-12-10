@@ -1,0 +1,33 @@
+extends base
+
+block title
+  title= page.title + ' | ' + config.title
+
+block page_styles
+  link(rel='stylesheet', href=url_for('css/photograph.css'))
+  link(rel='stylesheet', href=url_for('css/photograph-reader.css'))
+
+block layout
+  - const albums = photograph_albums()
+  - const perPage = 9
+  - const pages = Math.ceil(albums.length / perPage)
+  main.photograph-library(aria-labelledby='photograph-title')
+    h1#photograph-title= page.title
+    #album-shelf
+      each album, index in albums.slice(0, perPage)
+        button.album-cell(type='button', data-album-index=index, aria-haspopup='dialog')
+          img.album-cover(src=album.cover, loading=index < 3 ? 'eager' : 'lazy', decoding='async', alt='')
+          span.album-caption
+            span.album-title= album.title
+            span.album-date= album.date
+    if pages > 1
+      nav.shelf-pagination(aria-label='画册目录分页')
+        button(type='button', data-shelf-prev, disabled, aria-label='上一页画册') ←
+        span.shelf-page(role='status')= '1 / ' + pages
+        button(type='button', data-shelf-next, aria-label='下一页画册') →
+    noscript
+      a(href=url_for('photograph/index.md')) 查看摄影作品原始目录
+  include _partial/photograph-reader.pug
+  script#photograph-data(type='application/json')!= JSON.stringify(albums).replace(/</g, '\\u003c')
+  script(type='module', src=url_for('js/photograph-library.js'))
+  != partial('_partial/footer.pug')

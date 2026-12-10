@@ -1,0 +1,104 @@
+.photograph-library {
+  color: #302f2c;
+  padding: 38px 0 20px;
+}
+
+#photograph-title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.album-date,
+.shelf-page {
+  color: #696965;
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+  letter-spacing: .05em;
+}
+
+#album-shelf {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 38px clamp(20px, 3vw, 38px);
+}
+
+.album-cell {
+  display: block;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.album-cell[hidden] { display: none; }
+
+.album-cover {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  background: #e8e5df;
+}
+
+.album-caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 8px;
+  padding-top: 9px;
+}
+
+.album-title {
+  display: block;
+  font-family: Georgia, "Songti SC", "Noto Serif CJK SC", SimSun, serif;
+  font-size: clamp(17px, 1.6vw, 20px);
+  font-weight: 600;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.shelf-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 17px;
+  margin-top: 34px;
+  padding-top: 20px;
+  border-top: 1px solid #e6e4df;
+}
+
+.shelf-pagination button {
+  width: 45px;
+  height: 42px;
+  border: 1px solid #d9d7d2;
+  border-radius: 2px;
+  background: #fff;
+  color: inherit;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.shelf-pagination button:disabled { opacity: .35; cursor: default; }
+.album-cell:focus-visible,
+.shelf-pagination button:focus-visible { outline: 2px solid #615749; outline-offset: 5px; }
+
+@media (hover: hover) {
+  .album-cell:hover .album-title { text-decoration: underline; text-underline-offset: .2em; }
+}
+
+@media (max-width: 720px) {
+  #album-shelf { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 16px; }
+  .photograph-library { padding-top: 26px; }
+  .album-cover { aspect-ratio: 4 / 3; }
+  .album-title { font-size: 17px; }
+}

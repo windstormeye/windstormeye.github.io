@@ -1,0 +1,20 @@
+dialog#photograph-reader.photo-reader(aria-labelledby='reader-title')
+  .reader-spread
+    header.reader-heading
+      .reader-caption
+        h2#reader-title
+        span.reader-date
+      button.reader-close(type='button', aria-label='关闭画册', title='关闭画册', autofocus)
+        span(aria-hidden='true') ×
+    .reader-gallery(role='group', aria-label='画册照片')
+    .reader-stage(hidden)
+      .reader-frame
+      p.reader-loading(hidden, aria-hidden='true') 照片加载中…
+      p.reader-error(hidden, role='status') 这张照片暂时无法显示
+    footer.reader-footer(hidden)
+      .reader-controls(role='group', aria-label='翻阅画册')
+        button.reader-prev(type='button', aria-label='上一张', title='上一张')
+          span(aria-hidden='true') ←
+        span.reader-position(role='status', aria-live='polite', aria-atomic='true')
+        button.reader-next(type='button', aria-label='下一张', title='下一张')
+          span(aria-hidden='true') →
