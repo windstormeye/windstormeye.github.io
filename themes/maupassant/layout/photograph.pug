@@ -5,7 +5,7 @@ block title
 
 block page_styles
   link(rel='stylesheet', href=url_for('css/photograph.css'))
-  link(rel='stylesheet', href=url_for('css/photograph-reader.css'))
+  link(rel='stylesheet', href=url_for('css/photograph-reader.css') + '?v=' + theme.version)
 
 block layout
   - const { categories, timelineHtml } = photograph_collection()

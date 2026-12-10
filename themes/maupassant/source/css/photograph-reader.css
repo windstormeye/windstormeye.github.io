@@ -107,7 +107,8 @@ html.photo-reader-open {
   outline-offset: 3px;
 }
 
-.reader-close {
+.photo-reader button.reader-close {
+  appearance: none;
   outline: none;
   -webkit-tap-highlight-color: transparent;
 }
