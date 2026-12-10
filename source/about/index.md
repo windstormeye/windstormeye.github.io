@@ -12,34 +12,16 @@ date: 2018-10-19 09:38:31
 * 自我对话，自我排解，自我成长
 
 
-## 作品 ｜ PJ.Studio
+## 作品 ｜ [PJ.Studio >>](https://pj.studio)
 
-[PhotoPeaks](https://photopeaks.app) ([App Store](https://apps.apple.com/us/app/id1639575048)) | 在 iPhone、iPad 和 Mac 上修图、整理照片、制作画册
---- | --- 
-
-![PhotoPeaks：iOS 修图界面与功能展示](/images/2026/10/27/photopeaks-app-store-search.jpg)
-
-[MovingPath](https://movingpath.app) ([App Store](https://apps.apple.com/us/app/movingpath/id6782782334)) | 可视化你的运动轨迹
---- | --- 
-
-![](../images/2026/07/01/1.png)
-
-休息菜单 ([App Store](https://apps.apple.com/cn/app/id6794621792)) | 菜单栏休息提醒，跟着仔仔活动肩颈、起身放松
---- | --- 
-
-![休息菜单：专注到点，仔仔守住屏幕](https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/fa/c2/c6/fac2c6ce-8da6-af3d-8a11-3e47503f6e23/01-_U4e13_U6ce8_U5230_U70b9_U4ed4_U4ed4_U5b88_U4f4f_U5c4f_U5e55.png/800x500bb.jpg)
-
-PFollow ([App Store](https://apps.apple.com/cn/app/pfollow/id6742342382)) | 自己从全世界路过的地方
---- | --- 
-
-![](../images/2025/app/pfollow/111_cover.png)
-
-CopyPop（原 TranslateP） ([App Store](https://apps.apple.com/cn/app/id6737735627)) | Mac 本地 AI 翻译，连按两次 ⌘C，译文就在眼前
---- | --- 
-
-支持截图翻译、原文朗读和本地单词本。语言包下载后可离线使用，翻译内容留在 Mac 上。
-
-![CopyPop：连按两次 ⌘C 即可翻译](https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/e1/83/36/e1833686-6488-5d55-ecc9-d49aee13275c/1.png/800x500bb.jpg)
+<div class="pj-products" data-country="cn">
+<a data-app-id="6782782334" data-site="https://movingpath.app" href="https://apps.apple.com/cn/app/id6782782334">MovingPath</a>
+<a data-app-id="6737735627" data-note="原 TranslateP" href="https://apps.apple.com/cn/app/id6737735627">CopyPop</a>
+<a data-app-id="1639575048" data-site="https://photopeaks.app" href="https://apps.apple.com/cn/app/id1639575048">PhotoPeaks</a>
+<a data-app-id="6794621792" href="https://apps.apple.com/cn/app/id6794621792">休息菜单</a>
+<a data-app-id="6742342382" href="https://apps.apple.com/cn/app/id6742342382">PFollow</a>
+</div>
+<script src="/js/pj-products.js?v=1.1.3"></script>
 
 <details><summary>旅行</summary>
 

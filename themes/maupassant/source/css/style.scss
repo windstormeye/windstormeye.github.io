@@ -1917,3 +1917,183 @@ em.search-keyword {
     background-color: #999999;
     text-shadow: 0
 }
+
+/* about: PJ.Studio products（数据由 js/pj-products.js 从 App Store 实时拉取） */
+
+.post-content .pj-products {
+    text-align: left;
+    margin: 0 0 2.4em;
+    p {
+        margin: 0;
+    }
+    a {
+        text-decoration: none;
+    }
+    &.pj-loading {
+        min-height: 200px;
+        opacity: .5;
+    }
+    > a[data-app-id] {
+        display: inline-block;
+        margin-right: 1.2em;
+        color: #01579f;
+    }
+    .pj-card {
+        padding: 20px 22px 16px;
+        margin-bottom: 18px;
+        border: 1px solid #eee;
+        border-radius: 14px;
+        overflow: hidden;
+    }
+    .pj-head {
+        display: flex;
+        align-items: flex-start;
+        gap: 18px;
+    }
+    img.pj-icon {
+        display: block;
+        flex: none;
+        width: 72px;
+        height: 72px;
+        margin: 0;
+        padding: 0;
+        border-radius: 16px;
+        box-shadow: 0 1px 4px rgba(0, 0, 0, .15);
+    }
+    .pj-body {
+        flex: 1;
+        min-width: 0;
+    }
+    .pj-titlebar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px 16px;
+        h3 {
+            margin: 0;
+            font-size: 1.3em;
+            line-height: 1.4;
+            a {
+                color: #333;
+                &:hover {
+                    color: #01579f;
+                }
+            }
+            small {
+                margin-left: 4px;
+                font-size: 12px;
+                font-weight: normal;
+                color: #999;
+            }
+        }
+    }
+    .pj-meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px;
+        margin: 4px 0 8px;
+        font-size: 12px;
+        line-height: 22px;
+        color: #999;
+        .pj-version {
+            margin-right: 4px;
+        }
+        .pj-platform {
+            padding: 0 8px;
+            color: #666;
+            background: #f4f5f6;
+            border-radius: 11px;
+        }
+    }
+    .pj-desc {
+        color: #555;
+        white-space: pre-line;
+    }
+    .pj-links {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px 8px;
+    }
+    .pj-btn {
+        display: inline-block;
+        padding: 0 12px;
+        font-size: 12px;
+        line-height: 26px;
+        color: #333;
+        border: 1px solid #ddd;
+        border-radius: 16px;
+        &:hover {
+            border-color: #999;
+        }
+    }
+    .pj-btn-primary {
+        color: #fff;
+        background: #222;
+        border-color: #222;
+        &:hover {
+            color: #fff;
+            background: #000;
+            border-color: #000;
+        }
+    }
+    .pj-shots {
+        display: flex;
+        gap: 10px;
+        margin: 16px -22px 0;
+        padding: 0 22px 6px;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scroll-padding-inline: 22px;
+        -webkit-overflow-scrolling: touch;
+        a {
+            display: block;
+            flex: none;
+            scroll-snap-align: start;
+        }
+        img {
+            display: block;
+            width: auto;
+            max-width: none;
+            margin: 0;
+            padding: 0;
+            border-radius: 10px;
+            border: 1px solid #eee;
+            background: #f7f8f8;
+        }
+    }
+    .pj-shots-phone img {
+        height: 240px;
+    }
+    .pj-shots-wide img {
+        height: 200px;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .post-content .pj-products {
+        .pj-card {
+            padding: 16px 16px 14px;
+        }
+        .pj-head {
+            gap: 12px;
+        }
+        img.pj-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 12px;
+        }
+        .pj-shots {
+            margin: 14px -16px 0;
+            padding: 0 16px 6px;
+            scroll-padding-inline: 16px;
+        }
+        .pj-shots-phone img {
+            height: 200px;
+        }
+        .pj-shots-wide img {
+            height: 160px;
+        }
+    }
+}
