@@ -35,7 +35,8 @@
 
 .category-heading h2 {
   margin: 0;
-  font: 600 clamp(20px, 2.2vw, 26px)/1.5 Georgia, "Songti SC", SimSun, serif;
+  color: #242321;
+  font: 700 clamp(26px, 2.5vw, 36px)/1.25 "PingFang SC", "Microsoft YaHei", sans-serif;
 }
 
 .album-strip {
@@ -44,11 +45,16 @@
   grid-auto-flow: column;
   grid-auto-columns: calc((100% - var(--album-gap)) / 2);
   gap: var(--album-gap);
-  padding-block: 10px 6px;
+  padding-block: 14px 6px;
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scroll-snap-type: x proximity;
   scrollbar-width: thin;
+}
+
+.album-strip:has(> .album-cell:nth-child(3)) {
+  --album-peek: clamp(24px, 8%, 88px);
+  grid-auto-columns: calc((100% - 2 * var(--album-gap) - var(--album-peek)) / 2);
 }
 
 .album-cell {
@@ -83,8 +89,8 @@
 .album-title {
   display: block;
   font-family: Georgia, "Songti SC", "Noto Serif CJK SC", SimSun, serif;
-  font-size: clamp(17px, 1.6vw, 20px);
-  font-weight: 600;
+  font-size: clamp(16px, 1.45vw, 19px);
+  font-weight: 500;
   line-height: 1.4;
   overflow-wrap: anywhere;
 }
@@ -138,8 +144,8 @@
 
 @media (max-width: 720px) {
   #album-shelf { gap: 24px; }
-  .album-strip { grid-auto-columns: 79%; }
+  .album-strip { --album-gap: 12px; padding-block-start: 10px; }
   .photograph-library { padding-top: 26px; }
   .album-cover { aspect-ratio: 4 / 3; }
-  .album-title { font-size: 17px; }
+  .album-caption { display: grid; justify-content: start; }
 }
