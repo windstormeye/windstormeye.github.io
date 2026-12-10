@@ -123,7 +123,7 @@
   cursor: pointer;
 }
 
-.category-controls button:disabled { opacity: .35; cursor: default; }
+.category-controls button[aria-disabled='true'] { opacity: .35; cursor: default; }
 .album-cell:focus-visible,
 .category-controls button:focus-visible { outline: 2px solid #615749; outline-offset: -2px; }
 

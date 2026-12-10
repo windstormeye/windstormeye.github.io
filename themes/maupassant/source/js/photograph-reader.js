@@ -1,4 +1,6 @@
-export function initPhotographReader(albums, shelf) {
+function initPhotographReader() {
+  const albums = JSON.parse(document.querySelector('#photograph-data').textContent);
+  const shelf = document.querySelector('#album-shelf');
   const reader = document.querySelector('#photograph-reader');
   const title = reader.querySelector('#reader-title');
   const date = reader.querySelector('.reader-date');
@@ -79,7 +81,15 @@ export function initPhotographReader(albums, shelf) {
     gallery.hidden = false;
     gallery.scrollTop = galleryScroll;
     setBackAction('关闭画册', '×');
-    if (selectedThumb) selectedThumb.focus({ preventScroll: true });
+    if (selectedThumb) {
+      selectedThumb.focus({ preventScroll: true });
+      // A resized viewport can move this photo to a different row.
+      const thumb = selectedThumb.getBoundingClientRect();
+      const viewport = gallery.getBoundingClientRect();
+      if (thumb.bottom <= viewport.top || thumb.top >= viewport.bottom) {
+        selectedThumb.scrollIntoView({ block: 'nearest' });
+      }
+    }
   }
 
   function showPhoto(target) {
@@ -217,3 +227,5 @@ export function initPhotographReader(albums, shelf) {
     }
   });
 }
+
+initPhotographReader();

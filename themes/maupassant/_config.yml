@@ -48,4 +48,4 @@ js: js
 css: css
 
 # Theme version，同时用作静态资源的缓存版本号，改了 CSS/JS 记得调大
-version: 1.1.1
+version: 1.1.2

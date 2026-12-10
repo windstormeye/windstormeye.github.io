@@ -4,8 +4,11 @@ block title
   title= page.title + ' | ' + config.title
 
 block page_styles
-  link(rel='stylesheet', href=url_for('css/photograph.css'))
+  link(rel='stylesheet', href=url_for('css/photograph.css') + '?v=' + theme.version)
   link(rel='stylesheet', href=url_for('css/photograph-reader.css') + '?v=' + theme.version)
+  noscript
+    style.
+      .album-strip { display: none; }
 
 block layout
   - const { categories, timelineHtml } = photograph_collection()
@@ -32,8 +35,14 @@ block layout
                       span.album-title= album.title
                       span.album-date= album.date
                   - index++
-      noscript
-        a(href=url_for('photograph/index.md')) 查看摄影作品原始目录
+              noscript
+                each album in category.albums
+                  details
+                    summary= album.title
+                    .reader-gallery
+                      each photo, i in album.photos
+                        a(href=photo.src)
+                          img.album-cover(src=photo.thumb, loading='lazy', alt=photo.alt || album.title + ' · 第 ' + (i + 1) + ' 张')
     if timelineHtml
       if albums.length
         hr.photograph-divider
@@ -42,5 +51,6 @@ block layout
   if albums.length
     include _partial/photograph-reader.pug
     script#photograph-data(type='application/json')!= JSON.stringify(albums).replace(/</g, '\\u003c')
-    script(type='module', src=url_for('js/photograph-library.js'))
+    script(type='module', src=url_for('js/photograph-library.js') + '?v=' + theme.version)
+    script(type='module', src=url_for('js/photograph-reader.js') + '?v=' + theme.version)
   != partial('_partial/footer.pug')
