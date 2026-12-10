@@ -31,7 +31,8 @@ function readCollection(page, previews) {
   const blocks = marked.lexer(page._content, { ...marked.defaults, tokenizer: new CollectionTokenizer() });
   let category;
   let album;
-  let coverNumber;
+  let configuredCoverNumber;
+  let markedCoverNumber;
   let timeline = '';
 
   for (const block of blocks) {
@@ -51,15 +52,21 @@ function readCollection(page, previews) {
       const title = block.text.trim();
       const dated = /^(\d{4}(?:\.\d{1,2}){0,2}(?:~[\d.]+)?)\s+(.+)$/.exec(title);
       album = { title: dated ? dated[2] : title, date: dated ? dated[1] : '', photos: [] };
-      coverNumber = Number(covers.get(title)) || 1;
+      configuredCoverNumber = Number(covers.get(title)) || 1;
+      markedCoverNumber = undefined;
       category.albums.push(album);
     } else if (album) {
       marked.walkTokens([block], token => {
+        // walkTokens visits **![alt](url)** immediately before its image.
+        if (token.type === 'strong' && token.tokens.length === 1 && token.tokens[0].type === 'image') {
+          markedCoverNumber ??= album.photos.length + 1;
+        }
         if (token.type !== 'image') return;
         const url = new URL(token.href, pageUrl);
         const src = url.origin === pageUrl.origin ? url.pathname + url.search + url.hash : url.href;
         const thumb = previews.get(src) || src;
         album.photos.push({ src, alt: token.text, thumb });
+        const coverNumber = markedCoverNumber ?? configuredCoverNumber;
         if (album.photos.length === 1 || album.photos.length === coverNumber) album.cover = thumb;
       });
     }
