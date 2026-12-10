@@ -70,12 +70,22 @@ function readCollection(page, previews) {
   return { categories, timeline };
 }
 
+// At render time even a standalone photo is a link, thanks to walkTokens below.
+function renderPhotoParagraph({ tokens }) {
+  const content = tokens.filter(token => token.type !== 'br' && !(token.type === 'text' && !token.text.trim()));
+  const photosOnly = content.length && content.every(token =>
+    token.type === 'link' && token.tokens.length === 1 && token.tokens[0].type === 'image');
+  if (!photosOnly) return false; // Use the usual Markdown paragraph renderer for prose.
+  return `<p class="timeline-photos">${this.parser.parseInline(tokens)}</p>\n`;
+}
+
 function renderTimeline(markdown) {
   if (!markdown) return '';
   const linkedImages = new WeakSet();
   return hexo.render.renderSync({ engine: 'md', text: markdown }, {
     lazyload: true,
     prependRoot: false,
+    extensions: { renderers: { paragraph: renderPhotoParagraph } },
     walkTokens(token) {
       // Leave author-specified link targets intact. Standalone images link to the original.
       if (token.type === 'link') {

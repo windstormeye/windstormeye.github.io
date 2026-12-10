@@ -133,8 +133,21 @@
   border-top: 1px solid #ddd;
 }
 
-.photograph-timeline.post { max-width: 780px; margin: 0 auto; padding: 0; }
-.photograph-timeline .post-content { padding-top: 0; }
+.photograph-timeline.post { padding: 0; }
+.photograph-timeline .post-content {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(8px, 1.6vw, 20px);
+  align-items: start;
+  padding-top: 0;
+}
+
+/* Consecutive photo paragraphs share the grid, including photos separated by blank lines. */
+.photograph-timeline .post-content > * { grid-column: 1 / -1; }
+.photograph-timeline .post-content > .timeline-photos { display: contents; }
+.photograph-timeline .post-content > .timeline-photos > br { display: none; }
+.photograph-timeline .post-content > .timeline-photos > a { padding: 0; }
+.photograph-timeline .post-content > .timeline-photos img { margin: 0; }
 .photograph-timeline .post-content h2 { margin: 2em 0 .7em; }
 .photograph-timeline .post-content > :first-child { margin-top: 0; }
 .photograph-timeline .post-content img {
