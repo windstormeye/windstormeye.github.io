@@ -13,45 +13,85 @@ const jpegQuality = 82;
 const previewRecipe = `${previewSize}-jpeg${jpegQuality}-png-${sharp.versions.sharp}`;
 let previewUrls = new Map();
 
-function readAlbums(page, previews) {
-  const albums = [];
-  const featured = new Map((page.featured_albums || []).map((entry, order) => [
-    entry.album, { order, cover: entry.cover }
-  ]));
+// Keep the untouched Markdown after a thematic break. Only a top-level --- token
+// separates the collection; the lexer handles fenced code, tables and blockquotes.
+class CollectionTokenizer extends marked.Tokenizer {
+  hr(source) {
+    const token = super.hr(source);
+    if (token && token.raw.trim() === '---') token.tail = source.slice(token.raw.length);
+    return token;
+  }
+}
+
+function readCollection(page, previews) {
+  const categories = [];
+  const covers = new Map((page.featured_albums || []).map(entry => [entry.album, entry.cover]));
   const pageUrl = new URL(page.permalink);
+  const blocks = marked.lexer(page._content, { ...marked.defaults, tokenizer: new CollectionTokenizer() });
+  let category;
   let album;
+  let coverNumber;
+  let timeline = '';
 
-  marked.walkTokens(marked.lexer(page._content), token => {
-    if (token.type === 'heading' && token.depth === 2) {
-      const heading = token.text.trim();
-      const dated = /^(\d{4}(?:\.\d{1,2}){0,2}(?:~[\d.]+)?)\s+(.+)$/.exec(heading);
-      album = {
-        title: dated ? dated[2] : heading,
-        date: dated ? dated[1] : '',
-        photos: [],
-        featured: featured.get(heading)
-      };
-      albums.push(album);
-    } else if (album && token.type === 'image') {
-      const url = new URL(token.href, pageUrl);
-      const src = url.origin === pageUrl.origin ? url.pathname + url.search + url.hash : url.href;
-      album.photos.push({ src, alt: token.text, thumb: previews.get(src) || src });
+  for (const block of blocks) {
+    if (block.type === 'hr' && block.tail !== undefined) {
+      timeline = block.tail;
+      break;
     }
-  });
+    if (block.type === 'heading' && block.depth === 1) {
+      category = { title: block.text.trim(), albums: [] };
+      categories.push(category);
+      album = undefined;
+    } else if (block.type === 'heading' && block.depth === 2) {
+      if (!category) {
+        category = { title: '', albums: [] };
+        categories.push(category);
+      }
+      const title = block.text.trim();
+      const dated = /^(\d{4}(?:\.\d{1,2}){0,2}(?:~[\d.]+)?)\s+(.+)$/.exec(title);
+      album = { title: dated ? dated[2] : title, date: dated ? dated[1] : '', photos: [] };
+      coverNumber = Number(covers.get(title)) || 1;
+      category.albums.push(album);
+    } else if (album) {
+      marked.walkTokens([block], token => {
+        if (token.type !== 'image') return;
+        const url = new URL(token.href, pageUrl);
+        const src = url.origin === pageUrl.origin ? url.pathname + url.search + url.hash : url.href;
+        const thumb = previews.get(src) || src;
+        album.photos.push({ src, alt: token.text, thumb });
+        if (album.photos.length === 1 || album.photos.length === coverNumber) album.cover = thumb;
+      });
+    }
+  }
 
-  const byTitle = new Intl.Collator('zh-CN', { numeric: true });
-  return albums.filter(item => item.photos.length).sort((a, b) => {
-    const first = a.featured?.order ?? albums.length;
-    const second = b.featured?.order ?? albums.length;
-    return first - second || byTitle.compare(a.title, b.title) || byTitle.compare(a.date, b.date);
-  }).map(({ featured, ...item }) => {
-    const cover = item.photos[(featured?.cover || 1) - 1] || item.photos[0];
-    return { ...item, cover: cover.thumb };
+  for (const group of categories) {
+    group.albums = group.albums.filter(item => item.photos.length);
+  }
+  return { categories, timeline };
+}
+
+function renderTimeline(markdown) {
+  if (!markdown) return '';
+  const linkedImages = new WeakSet();
+  return hexo.render.renderSync({ engine: 'md', text: markdown }, {
+    lazyload: true,
+    prependRoot: false,
+    walkTokens(token) {
+      // Leave author-specified link targets intact. Standalone images link to the original.
+      if (token.type === 'link') {
+        marked.walkTokens(token.tokens, child => linkedImages.add(child));
+      } else if (token.type === 'image' && !linkedImages.has(token)) {
+        const image = { ...token };
+        linkedImages.add(image);
+        Object.assign(token, { type: 'link', title: null, tokens: [image] });
+      }
+    }
   });
 }
 
-hexo.extend.helper.register('photograph_albums', function() {
-  return readAlbums(this.page, previewUrls);
+hexo.extend.helper.register('photograph_collection', function() {
+  const { categories, timeline } = readCollection(this.page, previewUrls);
+  return { categories, timelineHtml: renderTimeline(timeline) };
 });
 
 // Cache encoded previews outside source/ and public/ so watch and clean builds
@@ -85,7 +125,8 @@ hexo.extend.generator.register('photograph_previews', async function(locals) {
     previewUrls = previews;
     return [];
   }
-  const albums = readAlbums(page, previews);
+  const { categories } = readCollection(page, previews);
+  const albums = categories.flatMap(category => category.albums);
   const sources = new Set(albums.flatMap(album => album.photos.map(photo => photo.src)));
   const assets = new Map(this.model('Asset').map(asset => [asset.path, asset]));
   const cache = this.model('Cache');

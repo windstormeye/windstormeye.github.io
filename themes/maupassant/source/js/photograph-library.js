@@ -4,37 +4,29 @@ const albums = JSON.parse(document.querySelector('#photograph-data').textContent
 const shelf = document.querySelector('#album-shelf');
 initPhotographReader(albums, shelf);
 
-const pagination = document.querySelector('.shelf-pagination');
-if (pagination) {
-  const cards = Array.from(shelf.querySelectorAll('.album-cell'));
-  const pageSize = cards.length;
-  const pageCount = Math.ceil(albums.length / pageSize);
-  const previous = pagination.querySelector('[data-shelf-prev]');
-  const next = pagination.querySelector('[data-shelf-next]');
-  let currentPage = 0;
+for (const category of shelf.querySelectorAll('.album-category')) {
+  const strip = category.querySelector('.album-strip');
+  if (strip.children.length < 2) continue;
 
-  function showPage(index) {
-    const start = index * pageSize;
-    cards.forEach((card, i) => {
-      const album = albums[start + i];
-      card.hidden = !album;
-      if (!album) {
-        delete card.dataset.albumIndex;
-        return;
-      }
-      card.dataset.albumIndex = start + i;
-      card.querySelector('.album-cover').src = album.cover;
-      card.querySelector('.album-title').textContent = album.title;
-      card.querySelector('.album-date').textContent = album.date;
-    });
-    currentPage = index;
-    previous.disabled = index === 0;
-    next.disabled = index === pageCount - 1;
-    pagination.querySelector('.shelf-page').textContent = (index + 1) + ' / ' + pageCount;
-    cards[0].focus({ preventScroll: true });
-    shelf.scrollIntoView({ block: 'start' });
+  const controls = category.querySelector('.category-controls');
+  const previous = controls.querySelector('[data-prev]');
+  const next = controls.querySelector('[data-next]');
+
+  function updateControls() {
+    const remaining = strip.scrollWidth - strip.clientWidth;
+    controls.hidden = remaining <= 1;
+    previous.disabled = strip.scrollLeft <= 1;
+    next.disabled = strip.scrollLeft >= remaining - 1;
   }
 
-  previous.addEventListener('click', () => showPage(currentPage - 1));
-  next.addEventListener('click', () => showPage(currentPage + 1));
+  function scrollOneAlbum(direction) {
+    const step = strip.children[1].offsetLeft - strip.children[0].offsetLeft;
+    strip.scrollBy({ left: direction * step });
+  }
+
+  previous.addEventListener('click', () => scrollOneAlbum(-1));
+  next.addEventListener('click', () => scrollOneAlbum(1));
+  strip.addEventListener('scroll', updateControls, { passive: true });
+  new ResizeObserver(updateControls).observe(strip);
+  updateControls();
 }

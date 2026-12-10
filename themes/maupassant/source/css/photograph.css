@@ -14,8 +14,7 @@
   white-space: nowrap;
 }
 
-.album-date,
-.shelf-page {
+.album-date {
   color: #696965;
   font-variant-numeric: tabular-nums;
   font-size: 12px;
@@ -24,8 +23,32 @@
 
 #album-shelf {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 38px clamp(20px, 3vw, 38px);
+  grid-template-columns: minmax(0, 1fr);
+  gap: 36px;
+}
+
+.category-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.category-heading h2 {
+  margin: 0;
+  font: 600 clamp(20px, 2.2vw, 26px)/1.5 Georgia, "Songti SC", SimSun, serif;
+}
+
+.album-strip {
+  --album-gap: clamp(16px, 2vw, 28px);
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - var(--album-gap)) / 2);
+  gap: var(--album-gap);
+  padding-block: 10px 6px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
 }
 
 .album-cell {
@@ -37,9 +60,8 @@
   color: inherit;
   text-align: left;
   cursor: pointer;
+  scroll-snap-align: start;
 }
-
-.album-cell[hidden] { display: none; }
 
 .album-cover {
   display: block;
@@ -67,37 +89,56 @@
   overflow-wrap: anywhere;
 }
 
-.shelf-pagination {
+.category-controls {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 17px;
-  margin-top: 34px;
-  padding-top: 20px;
-  border-top: 1px solid #e6e4df;
+  margin-left: auto;
 }
 
-.shelf-pagination button {
-  width: 45px;
-  height: 42px;
-  border: 1px solid #d9d7d2;
-  border-radius: 2px;
-  background: #fff;
+.category-controls[hidden] { display: none; }
+.category-controls button {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: none;
   color: inherit;
   font-size: 20px;
   cursor: pointer;
 }
 
-.shelf-pagination button:disabled { opacity: .35; cursor: default; }
+.category-controls button:disabled { opacity: .35; cursor: default; }
 .album-cell:focus-visible,
-.shelf-pagination button:focus-visible { outline: 2px solid #615749; outline-offset: 5px; }
+.category-controls button:focus-visible { outline: 2px solid #615749; outline-offset: -2px; }
+
+.photograph-divider {
+  margin: 38px 0;
+  border: 0;
+  border-top: 1px solid #ddd;
+}
+
+.photograph-timeline.post { max-width: 780px; margin: 0 auto; padding: 0; }
+.photograph-timeline .post-content { padding-top: 0; }
+.photograph-timeline .post-content h2 { margin: 2em 0 .7em; }
+.photograph-timeline .post-content > :first-child { margin-top: 0; }
+.photograph-timeline .post-content img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: auto 3 / 2;
+  margin: 12px auto;
+  padding: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .album-strip { scroll-behavior: smooth; }
+}
 
 @media (hover: hover) {
   .album-cell:hover .album-title { text-decoration: underline; text-underline-offset: .2em; }
 }
 
 @media (max-width: 720px) {
-  #album-shelf { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 16px; }
+  #album-shelf { gap: 24px; }
+  .album-strip { grid-auto-columns: 79%; }
   .photograph-library { padding-top: 26px; }
   .album-cover { aspect-ratio: 4 / 3; }
   .album-title { font-size: 17px; }

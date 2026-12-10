@@ -2,8 +2,8 @@
 title: 摄影
 layout: photograph
 description: PJHubs 的摄影作品集
-# 正文中每个二级标题（##）新建一册，三级标题（###）可用于册内分段。
-# 依次展示下列画册，其余按标题排列。cover 为组内照片序号，从 1 开始。
+# 正文用 # 开始一行分类，## 开始一本画册。首条 --- 之后按原文顺序展示。
+# 画册按正文顺序排列。cover 可指定组内第几张照片用作封面，从 1 开始。
 featured_albums:
   - album: 2026.09 琅勃拉邦-老挝
     cover: 7
@@ -20,6 +20,8 @@ featured_albums:
   - album: 2022.04.05 红砖美术馆
 ---
 
+# 长期项目
+
 ## 2026.11 日本
 ![](../images/2026/12/travel53/0.jpg)
 ![](../images/2026/12/travel53/1.jpg)
@@ -32,19 +34,6 @@ featured_albums:
 ![](../images/2026/12/travel53/8.jpg)
 ![](../images/2026/12/travel53/9.jpg)
 
-## 2026.11 香格里拉
-![](../images/2026/11/1/0.jpg)
-![](../images/2026/11/1/2.jpg)
-![](../images/2026/11/1/14.jpg)
-![](../images/2026/11/1/15.jpg)
-![](../images/2026/11/1/17.jpg)
-![](../images/2026/11/1/20.jpg)
-![](../images/2026/11/1/22.jpg)
-![](../images/2026/11/1/25.jpg)
-![](../images/2026/11/1/36.jpg)
-![](../images/2026/11/1/40.jpg)
-![](../images/2026/11/1/48.jpg)
-
 ## 2026.10 济州岛
 ![](../images/2026/10/04/17.jpg)
 ![](../images/2026/10/04/6.jpg) 
@@ -55,8 +44,9 @@ featured_albums:
 ![](../images/2026/10/04/34.jpg)
 ![](../images/2026/10/04/38.jpg)
 
+# 旅行摄影
+
 ## 2026.09 琅勃拉邦-老挝
-[翻阅画册](https://app.pj.studio/photop/albums/a/860fe3828bbf4c4e8ce7bb326f0d835a)
 
 ![](/images/2026/09/01/1.JPG)
 ![](/images/2026/09/01/2.JPG)
@@ -78,6 +68,23 @@ featured_albums:
 ![](/images/2026/08/04/7.JPEG)
 ![](/images/2026/08/04/8.JPG)
 ![](/images/2026/08/04/9.JPG)
+
+# 已完结
+
+---
+
+## 2026.11 香格里拉
+![](../images/2026/11/1/0.jpg)
+![](../images/2026/11/1/2.jpg)
+![](../images/2026/11/1/14.jpg)
+![](../images/2026/11/1/15.jpg)
+![](../images/2026/11/1/17.jpg)
+![](../images/2026/11/1/20.jpg)
+![](../images/2026/11/1/22.jpg)
+![](../images/2026/11/1/25.jpg)
+![](../images/2026/11/1/36.jpg)
+![](../images/2026/11/1/40.jpg)
+![](../images/2026/11/1/48.jpg)
 
 ## 2026.08 正镶白旗
 [翻阅画册](https://app.pj.studio/photop/albums/a/e1bc9c1043e84de08f5c8621f0608a1f)
