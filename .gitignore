@@ -6,3 +6,4 @@ node_modules/
 public/
 __pycache__/
 .venv/
+Claude outputs/
