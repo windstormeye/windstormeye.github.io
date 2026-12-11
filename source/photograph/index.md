@@ -28,33 +28,8 @@ description: PJHubs 的摄影作品集
 ![](../images/2026/06/01/7.jpg)
 ![](../images/2026/06/01/8.jpg)
 
-## 2025.01 巡边
-![](../images/2026/07/02/0.jpg)
-![](../images/2026/07/02/1.jpg)
-![](../images/2026/07/02/2.jpg)
-![](../images/2026/07/02/3.jpg)
-![](../images/2026/01/04/1.jpg)
-![](../images/2026/01/04/2.jpg)
-![](../images/2026/01/04/3.jpg)
-![](../images/2026/01/04/4.jpg)
-![](../images/2026/01/04/5.jpg)
-![](../images/2026/01/04/6.jpg)
-![](../images/2025/photos/12/4.jpg)
-![](../images/2025/photos/12/3.jpg)
-![](../images/2025/cycling/jixian/1.jpg)
-**![](../images/2025/cycling/jixian/8.jpg)**
-![](../images/2025/hiking/1.jpg)
-![](../images/2025/photos/6.jpg)
-![](../images/2024/08/yihepark/1.jpg)
-![](../images/2024/08/shichahai/7.jpg)
-![](../images/2023/photos/33.jpeg)
-![](../images/2023/datong/21.jpg)
-![](../images/2023/datong/23.jpg)
-![](../images/2023/datong/7.jpg)
-![](../images/2023/chongli/14.jpg)
 
-
-## 2025.05 崖州
+## 2025.02 崖州
 ![](../images/2026/02/02/7.jpg)
 ![](../images/2026/02/02/8.jpg)
 **![](../images/2025/hainan/1.jpg)**
@@ -115,6 +90,31 @@ description: PJHubs 的摄影作品集
 ![](../images/2024/05/tokyo/68.jpg)
 ![](../images/2024/05/tokyo/46.jpg)
 ![](../images/2024/05/tokyo/39.jpg)
+
+## 2023.01 巡边
+![](../images/2026/07/02/0.jpg)
+![](../images/2026/07/02/1.jpg)
+![](../images/2026/07/02/2.jpg)
+![](../images/2026/07/02/3.jpg)
+![](../images/2026/01/04/1.jpg)
+![](../images/2026/01/04/2.jpg)
+![](../images/2026/01/04/3.jpg)
+![](../images/2026/01/04/4.jpg)
+![](../images/2026/01/04/5.jpg)
+![](../images/2026/01/04/6.jpg)
+![](../images/2025/photos/12/4.jpg)
+![](../images/2025/photos/12/3.jpg)
+![](../images/2025/cycling/jixian/1.jpg)
+**![](../images/2025/cycling/jixian/8.jpg)**
+![](../images/2025/hiking/1.jpg)
+![](../images/2025/photos/6.jpg)
+![](../images/2024/08/yihepark/1.jpg)
+![](../images/2024/08/shichahai/7.jpg)
+![](../images/2023/photos/33.jpeg)
+![](../images/2023/datong/21.jpg)
+![](../images/2023/datong/23.jpg)
+![](../images/2023/datong/7.jpg)
+![](../images/2023/chongli/14.jpg)
 
 ---
 
