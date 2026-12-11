@@ -5,6 +5,7 @@ tags:
 - 开发日志
 - PhotoPeaks
 - visionOS
+- 《产品开发总结》
 ---
 
 ![](../images/2024/photop_studio_0.png)

@@ -5,6 +5,7 @@ tags:
 - macOS
 - Swift
 - 编译原理
+- 《技术指南》
 ---
 
 这是我的第一个存粹基于Swift的project，重点是用Swift进行macOS的开发，而不是词法分析器。

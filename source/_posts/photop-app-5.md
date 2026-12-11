@@ -4,6 +4,7 @@ date: 2026-10-24
 tags:
 - 开发日志
 - PhotoPeaks
+- 《产品开发总结》
 ---
 
 ![](../images/2026/10/25/photop-app-5/cover-app-crop-20261025.png)

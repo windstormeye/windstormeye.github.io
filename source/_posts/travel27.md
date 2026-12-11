@@ -3,6 +3,7 @@ title: 你好，新加坡
 date: 2025-01-02 22:41:02
 tags:
 - 旅行
+- 《世界旅行》
 ---
 
 ![](../images/2025/singapore/4.jpg)

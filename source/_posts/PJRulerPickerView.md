@@ -5,6 +5,7 @@ tags:
 - iOS
 - Swift
 - 搞事情系列
+- 《技术指南》
 ---
 
 ![PJRulerPickerView](https://i.loli.net/2019/05/16/5cdcf341b909717230.gif)
