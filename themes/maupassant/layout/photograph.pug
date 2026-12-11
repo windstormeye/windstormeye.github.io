@@ -21,12 +21,6 @@ block layout
         each category, row in categories
           if category.albums.length
             section.album-category(aria-label=category.title || '画册')
-              .category-heading
-                if category.title
-                  h2= category.title
-                .category-controls(hidden)
-                  button(type='button', data-prev, aria-label='向左浏览画册', aria-controls='albums-' + row) ←
-                  button(type='button', data-next, aria-label='向右浏览画册', aria-controls='albums-' + row) →
               .album-strip(id='albums-' + row)
                 each album in category.albums
                   button.album-cell(type='button', data-album-index=index, aria-haspopup='dialog')
@@ -35,6 +29,9 @@ block layout
                       span.album-title= album.title
                       span.album-date= album.date
                   - index++
+              .category-controls(hidden)
+                button(type='button', data-prev, aria-label='向左浏览画册', aria-controls='albums-' + row) ←
+                button(type='button', data-next, aria-label='向右浏览画册', aria-controls='albums-' + row) →
               noscript
                 each album in category.albums
                   details
@@ -44,8 +41,6 @@ block layout
                         a(href=photo.src)
                           img.album-cover(src=photo.thumb, loading='lazy', alt=photo.alt || album.title + ' · 第 ' + (i + 1) + ' 张')
     if timelineHtml
-      if albums.length
-        hr.photograph-divider
       .photograph-timeline.post
         .post-content!= timelineHtml
   if albums.length

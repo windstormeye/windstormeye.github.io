@@ -1,5 +1,16 @@
 extends base
 
+mixin post_archive(posts)
+  - var years = posts.reduce((r, v, i, a, k = -v.date.format('YYYY')) => ((r[k] || (r[k] = [])).push(v), r), {})
+  each list, year in years
+    h2= -year
+    ul.listing
+      for post in list
+        li
+          span.date= post.date.format(config.date_format)
+          a(href=url_for(post.path), title=post.title)
+            +title(post)
+
 block title
   - var page_suffix = page.current > 1 ? ' | 第 ' + page.current + ' 页' : ''
   if page.category
@@ -8,18 +19,26 @@ block title
      title= page.tag + page_suffix + ' | ' + config.title
   if page.archive
      title= __('archive') + page_suffix + ' | ' + config.title
+
+block page_styles
+  //- 合集只放在总览第一页
+  - var books = Boolean(page.archive) && !page.year && !(page.current > 1) ? post_collections() : []
+  if books.length
+    link(rel='stylesheet', href=url_for('css/photograph.css') + '?v=' + theme.version)
+    link(rel='stylesheet', href=url_for('css/collections.css') + '?v=' + theme.version)
+
 block content
-  if page.category || page.tag
+  if books.length
+    include _partial/collections.pug
+  if is_collection(page.tag)
+      h1.label-title= page.tag
+  else if page.category || page.tag
       h1.label-title=  __('reading_label', page.category || page.tag)
   .post
-    .post-archive
-        - var allposts = page.posts.toArray().reduce((r, v, i, a, k = -v.date.format('YYYY')) => ((r[k] || (r[k] = [])).push(v), r), {})
-        each posts, year in allposts
-          h2= -year
-          ul.listing
-            for post in posts
-              li
-                span.date= post.date.format(config.date_format)
-                a(href=url_for(post.path), title=post.title)
-                  +title(post)
+    .post-archive(data-collection-list='')
+        +post_archive(page.posts.toArray())
+    //- 每个合集的文章列表，选中合集时替换上面的总览列表
+    each book in books
+      .post-archive(data-collection-list=book.title, hidden)
+        +post_archive(book.posts)
   include _partial/paginator.pug

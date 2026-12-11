@@ -1,0 +1,21 @@
+/* 「总览」页顶部的合集。画册条、封面、箭头的样式都在 photograph.css，这里只有总览页自己的部分 */
+.collection-shelf {
+  color: #302f2c;
+  padding-top: 18px;
+}
+
+/* 选中某个合集后，其余的淡出去 */
+.collection-shelf .album-cell { transition: opacity .2s ease; }
+.collection-shelf.has-selection .album-cell:not([aria-current]) { opacity: .45; }
+.collection-shelf .album-cell[aria-current] .album-title {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+@media (hover: hover) {
+  .collection-shelf.has-selection .album-cell:hover { opacity: 1; }
+}
+
+@media (max-width: 720px) {
+  .collection-shelf { padding-top: 8px; }
+}

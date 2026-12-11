@@ -27,30 +27,6 @@
   gap: 42px;
 }
 
-.category-heading {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  min-height: 44px;
-}
-
-.category-heading h2 {
-  display: flex;
-  flex: 1;
-  align-items: center;
-  gap: 14px;
-  margin: 0;
-  color: #66635e;
-  font: 400 clamp(14px, 1.2vw, 16px)/1.5 "PingFang SC", "Microsoft YaHei", sans-serif;
-  letter-spacing: .12em;
-}
-
-.category-heading h2::after {
-  content: "";
-  flex: 1;
-  border-top: 1px solid #e5e3df;
-}
-
 .album-strip {
   --album-gap: clamp(16px, 2vw, 28px);
   display: grid;
@@ -61,8 +37,11 @@
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scroll-snap-type: x proximity;
-  scrollbar-width: thin;
+  /* 不显示滚动条，靠触控板 / 手指滑动或右下角的箭头翻 */
+  scrollbar-width: none;
 }
+
+.album-strip::-webkit-scrollbar { display: none; }
 
 .album-strip:has(> .album-cell:nth-child(3)) {
   --album-peek: clamp(24px, 8%, 88px);
@@ -109,7 +88,8 @@
 
 .category-controls {
   display: flex;
-  margin-left: auto;
+  justify-content: flex-end;
+  margin-right: -12px;
 }
 
 .category-controls[hidden] { display: none; }
@@ -127,13 +107,9 @@
 .album-cell:focus-visible,
 .category-controls button:focus-visible { outline: 2px solid #615749; outline-offset: -2px; }
 
-.photograph-divider {
-  margin: 38px 0;
-  border: 0;
-  border-top: 1px solid #ddd;
-}
-
 .photograph-timeline.post { padding: 0; }
+/* 画册和下面内容的间距，与总览页合集到文章列表的间距（.post 的 25px）一致 */
+#album-shelf + .photograph-timeline.post { padding-top: 25px; }
 .photograph-timeline .post-content {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

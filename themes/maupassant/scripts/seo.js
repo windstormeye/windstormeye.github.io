@@ -33,6 +33,7 @@ function pageTitle(page, theme) {
 }
 
 function pageDescription(page, config) {
+  if (/^《.+》$/.test(page.tag || '')) return `${config.title} 的文章合集${page.tag}`;
   if (page.tag) return `${config.title} 中标签「${page.tag}」下的文章`;
   if (page.category) return `${config.title} 中分类「${page.category}」下的文章`;
   if (page.archive) return `${config.title} 的全部文章归档`;

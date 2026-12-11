@@ -1,0 +1,17 @@
+//- 「总览」页顶部的合集，结构和样式复用摄影页的画册（css/photograph.css、js/photograph-library.js）。
+//- 点合集由 js/collections.js 就地切换下面的列表；没有 JS 时链接到这个 tag 的列表页。
+#album-shelf.collection-shelf
+  section.album-category(aria-label='合集')
+    #collections.album-strip
+      each book, i in books
+        a.album-cell(href=url_for(book.path), data-collection=book.title)
+          //- nofancybox：封面是合集入口，不要被 js/fancybox.js 包成点击放大
+          img.album-cover.nofancybox(src=book.cover || undefined, loading=i < 3 ? 'eager' : 'lazy', decoding='async', alt='')
+          span.album-caption
+            span.album-title= book.title
+            span.album-date= book.date
+    .category-controls(hidden)
+      button(type='button', data-prev, aria-label='向左浏览合集', aria-controls='collections') ←
+      button(type='button', data-next, aria-label='向右浏览合集', aria-controls='collections') →
+script(type='module', src=url_for('js/photograph-library.js') + '?v=' + theme.version)
+script(type='module', src=url_for('js/collections.js') + '?v=' + theme.version)

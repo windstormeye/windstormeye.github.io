@@ -2,17 +2,9 @@
 'use strict';
 
 const marked = require('marked');
-const sharp = require('sharp');
 const { unescapeHTML } = require('hexo-util');
-const { existsSync } = require('node:fs');
-const fs = require('node:fs/promises');
-const path = require('node:path');
-const { randomUUID } = require('node:crypto');
+const { generatePreviews } = require('../lib/previews');
 
-// The content hash identifies the original; the recipe identifies its rendering.
-const previewSize = 640;
-const jpegQuality = 82;
-const previewRecipe = `${previewSize}-jpeg${jpegQuality}-png-${sharp.versions.sharp}`;
 let collection = { categories: [], timelineHtml: '' };
 
 // Marked resolves link definitions across the whole document. Retain their exact
@@ -142,85 +134,14 @@ function renderTimeline(markdown, pageUrl, previews) {
 
 hexo.extend.helper.register('photograph_collection', () => collection);
 
-// Cache encoded previews outside source/ and public/ so watch and clean builds
-// can use the same files. Rename only completed images into the shared cache.
-async function ensurePreview(source, hash, directory, cachedNames) {
-  for (const name of [hash + '.jpg', hash + '.png']) {
-    if (cachedNames.has(name)) return name;
-  }
-
-  const image = sharp(source);
-  const { hasAlpha } = await image.metadata();
-  const name = hash + (hasAlpha ? '.png' : '.jpg');
-  const cached = path.join(directory, name);
-  const temp = cached + '.' + randomUUID();
-  try {
-    image.autoOrient().resize({ width: previewSize, height: previewSize, fit: 'inside', withoutEnlargement: true });
-    if (hasAlpha) image.png();
-    else image.jpeg({ quality: jpegQuality });
-    await image.toFile(temp);
-    await fs.rename(temp, cached);
-    return name;
-  } finally {
-    await fs.rm(temp, { force: true });
-  }
-}
-
 hexo.extend.generator.register('photograph_previews', async function(locals) {
   const page = locals.pages.findOne({ layout: 'photograph' });
-  const previews = new Map();
   if (!page) {
     collection = { categories: [], timelineHtml: '' };
     return [];
   }
   const { categories, timeline, sources, pageUrl } = readCollection(page);
-  const assets = new Map(this.model('Asset').map(asset => [asset.path, asset]));
-  const cache = this.model('Cache');
-  const directory = path.join(this.base_dir, 'node_modules', '.cache', 'photograph', previewRecipe);
-  const jobs = new Map();
-  for (const src of sources) {
-    if (!src.startsWith(this.config.root) || src.startsWith('//')) continue;
-    const pathname = new URL(src, page.permalink).pathname;
-    if (!/\.(jpe?g|png|webp|avif)$/i.test(pathname)) continue;
-    let assetPath = pathname.slice(this.config.root.length);
-    try {
-      assetPath = decodeURIComponent(assetPath);
-    } catch {
-      // A literal percent sign in a filename need not be a URL escape.
-    }
-    const asset = assets.get(assetPath);
-    const hash = asset && cache.findById(asset._id)?.hash;
-    if (!hash) continue;
-    if (!jobs.has(hash)) jobs.set(hash, { source: asset.source, urls: [] });
-    jobs.get(hash).urls.push(src);
-  }
-  await fs.mkdir(directory, { recursive: true });
-  const cachedNames = new Set(await fs.readdir(directory));
-  const routes = [];
-  const pending = jobs.entries();
-  const worker = async () => {
-    for (const [hash, job] of pending) {
-      let name, cached;
-      try {
-        name = await ensurePreview(job.source, hash, directory, cachedNames);
-        cached = path.join(directory, name);
-        const [preview, original] = await Promise.all([fs.stat(cached), fs.stat(job.source)]);
-        if (preview.size >= original.size) continue;
-      } catch (err) {
-        this.log.warn('摄影缩略图生成失败，使用原图 %s: %s', job.urls[0], err.message);
-        continue;
-      }
-      const route = 'photograph/thumbnails/' + previewRecipe + '/' + name;
-      // Hexo keeps the cache entry when watch mode removes an unused thumbnail.
-      const modified = !cache.findById('public/' + route) || !existsSync(path.join(this.public_dir, route));
-      for (const src of job.urls) previews.set(src, this.config.root + route);
-      routes.push({
-        path: route,
-        data: { modified, data: () => fs.readFile(cached) }
-      });
-    }
-  };
-  await Promise.all([worker(), worker(), worker(), worker()]);
+  const { previews, routes } = await generatePreviews(this, sources, '摄影');
   for (const { albums } of categories) {
     for (const album of albums) {
       album.cover = previews.get(album.cover) || album.cover;

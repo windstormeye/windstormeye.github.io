@@ -2,4 +2,5 @@
   .widget-title
     i(class='fa fa-star-o')= ' ' + __('标签')
   .tagcloud
-    != tagcloud({min_font: 15, max_font: 15, amount: 100, orderby: 'count'})
+    //- 带书名号的 tag 是合集（scripts/collections.js），不进标签云
+    != tagcloud(site.tags.filter(tag => !is_collection(tag.name)), {min_font: 15, max_font: 15, amount: 100, orderby: 'count'})

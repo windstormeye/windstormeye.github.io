@@ -45,6 +45,11 @@ body {
     padding-top: 20px;
 }
 
+/* 总览页、合集页没有侧边栏 */
+.content_container.content-wide {
+    padding-right: 0;
+}
+
 a,
 button.submit {
     color: #6E7173;
