@@ -43,9 +43,10 @@ block layout
     if timelineHtml
       .photograph-timeline.post
         .post-content!= timelineHtml
-  if albums.length
+  if albums.length || timelineHtml
     include _partial/photograph-reader.pug
     script#photograph-data(type='application/json')!= JSON.stringify(albums).replace(/</g, '\\u003c')
-    script(type='module', src=url_for('js/photograph-library.js') + '?v=' + theme.version)
     script(type='module', src=url_for('js/photograph-reader.js') + '?v=' + theme.version)
+  if albums.length
+    script(type='module', src=url_for('js/photograph-library.js') + '?v=' + theme.version)
   != partial('_partial/footer.pug')

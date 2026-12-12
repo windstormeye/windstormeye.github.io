@@ -1,6 +1,7 @@
 function initPhotographReader() {
   const albums = JSON.parse(document.querySelector('#photograph-data').textContent);
   const shelf = document.querySelector('#album-shelf');
+  const timeline = document.querySelector('.photograph-timeline .post-content');
   const reader = document.querySelector('#photograph-reader');
   const title = reader.querySelector('#reader-title');
   const date = reader.querySelector('.reader-date');
@@ -95,6 +96,11 @@ function initPhotographReader() {
   function showPhoto(target) {
     if (target < 0 || target >= album.photos.length || target === index) return;
     index = target;
+    gallery.hidden = true;
+    stage.hidden = false;
+    footer.hidden = false;
+    if (selectedThumb) setBackAction('返回画册缩略图', '←');
+    else setBackAction('关闭大图', '×');
     const photo = album.photos[index];
     position.textContent = (index + 1) + ' / ' + album.photos.length;
     const activeControl = document.activeElement;
@@ -127,37 +133,68 @@ function initPhotographReader() {
     image.src = photo.src;
   }
 
-  shelf.addEventListener('click', event => {
-    const cell = event.target.closest('button[data-album-index]');
-    if (!cell) return;
-    album = albums[Number(cell.dataset.albumIndex)];
-    opener = cell;
+  function openReader(trigger, collection, photoIndex = null) {
+    album = collection;
+    opener = trigger;
     title.textContent = album.title;
-    date.textContent = album.date;
+    date.textContent = album.date || '';
     selectedThumb = null;
     galleryScroll = 0;
-    fillGallery();
-    showGallery();
+    index = null;
+    if (photoIndex === null) {
+      fillGallery();
+      showGallery();
+    } else {
+      showPhoto(photoIndex);
+    }
     document.documentElement.classList.add('photo-reader-open');
     reader.showModal();
     gallery.scrollTop = 0;
+  }
+
+  shelf?.addEventListener('click', event => {
+    const cell = event.target.closest('button[data-album-index]');
+    if (cell) openReader(cell, albums[Number(cell.dataset.albumIndex)]);
   });
+
+  if (timeline) {
+    const photosByLink = new Map();
+    let group = { title: '摄影', photos: [] };
+    for (const item of timeline.querySelectorAll(':scope > h2, a[href] > img:only-child')) {
+      if (item.tagName === 'H2') {
+        group = { title: item.textContent.trim(), photos: [] };
+        continue;
+      }
+      const link = item.parentElement;
+      // A photo can also illustrate a link to an article; preserve that destination.
+      if (link.href !== item.src && !/\.(?:avif|bmp|gif|hei[cf]|jpe?g|png|svg|tiff?|webp)$/i.test(link.pathname)) continue;
+      const photoIndex = group.photos.length;
+      group.photos.push({ src: link.href, alt: item.alt });
+      photosByLink.set(link, { group, photoIndex });
+      link.setAttribute('aria-haspopup', 'dialog');
+      if (!item.alt) link.setAttribute('aria-label', group.title + ' · 第 ' + (photoIndex + 1) + ' 张');
+    }
+    timeline.addEventListener('click', event => {
+      if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      const link = event.target.closest('a');
+      const photo = photosByLink.get(link);
+      if (!photo) return;
+      event.preventDefault();
+      openReader(link, photo.group, photo.photoIndex);
+    });
+  }
 
   gallery.addEventListener('click', event => {
     const thumb = event.target.closest('.reader-thumb');
     if (!thumb) return;
     selectedThumb = thumb;
     galleryScroll = gallery.scrollTop;
-    gallery.hidden = true;
-    stage.hidden = false;
-    footer.hidden = false;
-    setBackAction('返回画册缩略图', '←');
-    back.focus({ preventScroll: true });
     showPhoto(Number(thumb.dataset.photoIndex));
+    back.focus({ preventScroll: true });
   });
 
   function goBack() {
-    if (gallery.hidden) showGallery();
+    if (gallery.hidden && selectedThumb) showGallery();
     else reader.close();
   }
 
