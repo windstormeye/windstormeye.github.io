@@ -8,6 +8,39 @@ description: PJHubs 的摄影作品集
 
 # 长期项目
 
+## 2026.12 Bangladesh
+![](../images/2026/Bangladesh/DSC00062.jpg)
+![](../images/2026/Bangladesh/DSC00085.jpg)
+![](../images/2026/Bangladesh/DSC00286.jpg)
+![](../images/2026/Bangladesh/DSC00372.jpg)
+![](../images/2026/Bangladesh/DSC00458.jpg)
+![](../images/2026/Bangladesh/DSC00546.jpg)
+![](../images/2026/Bangladesh/DSC00728.jpg)
+![](../images/2026/Bangladesh/DSC00752.jpg)
+![](../images/2026/Bangladesh/DSC00957.jpg)
+![](../images/2026/Bangladesh/DSC01158.jpg)
+![](../images/2026/Bangladesh/DSC01223.jpg)
+![](../images/2026/Bangladesh/DSC01251.jpg)
+![](../images/2026/Bangladesh/DSC01279.jpg)
+![](../images/2026/Bangladesh/DSC01337.jpg)
+![](../images/2026/Bangladesh/DSC01575.jpg)
+![](../images/2026/Bangladesh/DSC01619.jpg)
+![](../images/2026/Bangladesh/DSC01662.jpg)
+![](../images/2026/Bangladesh/DSC01695.jpg)
+![](../images/2026/Bangladesh/DSC01891.jpg)
+**![](../images/2026/Bangladesh/DSC02158.jpg)**
+![](../images/2026/Bangladesh/DSC02320.jpg)
+![](../images/2026/Bangladesh/DSC02351.jpg)
+![](../images/2026/Bangladesh/DSC02401.jpg)
+![](../images/2026/Bangladesh/DSC02440.jpg)
+![](../images/2026/Bangladesh/DSC02684.jpg)
+![](../images/2026/Bangladesh/DSC02707.jpg)
+![](../images/2026/Bangladesh/DSC03249.jpg)
+![](../images/2026/Bangladesh/DSC03329.jpg)
+![](../images/2026/Bangladesh/DSC03438.jpg)
+![](../images/2026/Bangladesh/DSC03592.jpg)
+![](../images/2026/Bangladesh/DSC03597.jpg)
+
 ## 2026.08 Laos
 ![](../images/2026/LAOS/DSC02276.jpg)
 ![](../images/2026/LAOS/DSC02307.jpg)
@@ -296,6 +329,18 @@ description: PJHubs 的摄影作品集
 ![](../images/2023/chongli/14.jpg)
 
 ---
+
+## 2026.12 孟加拉
+![](../images/2026/Bangladesh/DSC03592.jpg)
+![](../images/2026/Bangladesh/DSC02707.jpg)
+![](../images/2026/Bangladesh/DSC00957.jpg)
+![](../images/2026/Bangladesh/DSC01695.jpg)
+![](../images/2026/Bangladesh/DSC02158.jpg)
+![](../images/2026/Bangladesh/DSC01223.jpg)
+![](../images/2026/Bangladesh/DSC02440.jpg)
+![](../images/2026/Bangladesh/DSC03249.jpg)
+![](../images/2026/Bangladesh/DSC03329.jpg)
+![](../images/2026/Bangladesh/DSC03438.jpg)
 
 ## 2026.11 东京、筑波、小田原、箱根、金泽、名古屋
 ![](../images/2026/12/travel53/0.jpg)

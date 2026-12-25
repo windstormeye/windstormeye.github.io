@@ -16,7 +16,7 @@ date: 2018-10-19 09:38:31
 
 <div class="pj-products" data-country="cn">
 <a data-app-id="6782782334" data-site="https://movingpath.app" href="https://apps.apple.com/cn/app/id6782782334">MovingPath</a>
-<a data-app-id="6737735627" data-note="原 TranslateP" href="https://apps.apple.com/cn/app/id6737735627">CopyPop</a>
+<a data-app-id="6737735627" data-site="https://copypop.app" href="https://apps.apple.com/cn/app/id6737735627">CopyPop</a>
 <a data-app-id="1639575048" data-site="https://photopeaks.app" href="https://apps.apple.com/cn/app/id1639575048">PhotoPeaks</a>
 <a data-app-id="6794621792" href="https://apps.apple.com/cn/app/id6794621792">休息菜单</a>
 <a data-app-id="6742342382" href="https://apps.apple.com/cn/app/id6742342382">PFollow</a>
@@ -27,7 +27,7 @@ date: 2018-10-19 09:38:31
 
 雨崩、香格里拉、虎跳峡、西双版纳、正镶白旗、郑州、绥德、米脂、榆林、朔州、应县、赤峰、腾冲、昆明、恩施、拉萨、银川、扎尕那、夏河、兰州、婺源、景德镇、绍兴、贵阳、荔波、安顺、兴义、南宁、安庆、绩溪县、歙县、黟县、哈尔滨、二道白河镇、吉林、长春、沈阳、新城镇、保定、涞源、暖泉镇、蔚县、宣化、怀来、济南、正定、石家庄、南昌、蓟县、九寨沟、红原、阿坝、四姑娘山、潮州、澳门、喀什、泉州、阳朔、桂林、珠海、香港、威海、鄂尔多斯、深圳、大理、丽江、大连、呼和浩特、洛阳、大同、崇礼、厦门、福州、苏州、南京、广州、青岛、杭州、舟山、上海、德令哈、大柴旦、丹霞镇、张掖、敦煌、亚丁、成都、张家界、乌鲁木齐、吐鲁番、青海、重庆、西安、武汉、北京、天津、海南
 
-名古屋、金泽、小田原、沼津、箱根、筑波、济州岛、琅勃拉邦、万荣、万象、暹粒、胡志明、岘港、会安、顺化、河内、福冈、福津、熊本、鹿儿岛、新加坡、曼谷、清迈、普吉岛、釜山、大阪、京都、宇治、奈良、东京、横滨、镰仓、圣何塞、旧金山
+吉大港、达卡、名古屋、金泽、小田原、沼津、箱根、筑波、济州岛、琅勃拉邦、万荣、万象、暹粒、胡志明、岘港、会安、顺化、河内、福冈、福津、熊本、鹿儿岛、新加坡、曼谷、清迈、普吉岛、釜山、大阪、京都、宇治、奈良、东京、横滨、镰仓、圣何塞、旧金山
 </details>
 
 
