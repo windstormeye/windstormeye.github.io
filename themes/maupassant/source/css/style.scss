@@ -45,11 +45,6 @@ body {
     padding-top: 20px;
 }
 
-/* 总览页、合集页没有侧边栏 */
-.content_container.content-wide {
-    padding-right: 0;
-}
-
 a,
 button.submit {
     color: #6E7173;
@@ -198,10 +193,14 @@ div {
             font-weight: normal;
         }
         .tagcloud {
+            display: flex;
+            flex-wrap: wrap;
+            column-gap: 4px;
             margin-top: 10px;
+            font-size: 15px;
             a {
-                line-height: 1.5;
-                padding: 5px;
+                line-height: 1.6;
+                padding: 0 5px;
             }
         }
         ul {
@@ -528,7 +527,7 @@ div {
 /* middle*/
 
 @media print,
-screen and (max-width: 48em) {
+screen and (max-width: 47.999em) {
     .body_container {
         padding: 0 30px;
     }
@@ -540,6 +539,7 @@ screen and (max-width: 48em) {
     }
     #sidebar {
         border-left-width: 0px;
+        padding-left: 0;
     }
     #header {
         .site-name {

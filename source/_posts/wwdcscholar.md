@@ -3,7 +3,6 @@ title: WWDC Scholarship 指南
 date: 2020-02-12 18:21:38
 tags:
 - WWDC
-- 《技术指南》
 ---
 
 ![](/images/qiniu_img/IMG_6368.jpeg)

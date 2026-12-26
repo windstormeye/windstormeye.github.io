@@ -3,7 +3,6 @@ title: 粉墙黛瓦，水墨徽州
 date: 2026-02-10 09:05:33
 tags:
 - 旅行
-- 《全国旅行》
 ---
 
 ![](/images/2026/JiangNan/DSC06174.jpg)

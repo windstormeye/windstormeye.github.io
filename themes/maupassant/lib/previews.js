@@ -1,7 +1,6 @@
 'use strict';
 
-// Shared by scripts/photograph.js and scripts/collections.js: encode small
-// previews of local images and serve them under photograph/thumbnails/.
+// Encode local images for the photography page and serve previews under photograph/thumbnails/.
 
 const sharp = require('sharp');
 const { existsSync } = require('node:fs');
@@ -40,7 +39,7 @@ async function ensurePreview(source, hash, directory, cachedNames) {
 
 // `sources` are root-relative image URLs. Returns the routes to generate and a
 // Map from each source that got a (smaller) preview to the preview's URL.
-async function generatePreviews(ctx, sources, label) {
+async function generatePreviews(ctx, sources) {
   const previews = new Map();
   const assets = new Map(ctx.model('Asset').map(asset => [asset.path, asset]));
   const cache = ctx.model('Cache');
@@ -75,7 +74,7 @@ async function generatePreviews(ctx, sources, label) {
         const [preview, original] = await Promise.all([fs.stat(cached), fs.stat(job.source)]);
         if (preview.size >= original.size) continue;
       } catch (err) {
-        ctx.log.warn('%s缩略图生成失败，使用原图 %s: %s', label, job.urls[0], err.message);
+        ctx.log.warn('摄影缩略图生成失败，使用原图 %s: %s', job.urls[0], err.message);
         continue;
       }
       const route = 'photograph/thumbnails/' + previewRecipe + '/' + name;

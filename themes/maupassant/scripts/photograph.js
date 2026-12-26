@@ -141,7 +141,7 @@ hexo.extend.generator.register('photograph_previews', async function(locals) {
     return [];
   }
   const { categories, timeline, sources, pageUrl } = readCollection(page);
-  const { previews, routes } = await generatePreviews(this, sources, '摄影');
+  const { previews, routes } = await generatePreviews(this, sources);
   for (const { albums } of categories) {
     for (const album of albums) {
       album.cover = previews.get(album.cover) || album.cover;

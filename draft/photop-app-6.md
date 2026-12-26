@@ -4,7 +4,6 @@ date: 2026-12-11
 tags:
 - 开发日志
 - PhotoPeaks
-- 《产品开发总结》
 ---
 
 ![PhotoPeaks 的视频时间线和实况照片编辑器](../images/2026/12/11/photop-app-6/cover.jpg)

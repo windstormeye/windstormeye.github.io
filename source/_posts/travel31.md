@@ -3,7 +3,6 @@ title: 洪都赣江，耶稣爱你
 date: 2025-08-11 09:05:33
 tags:
 - 旅行
-- 《全国旅行》
 ---
 
 ![](/images/2026/JiangNan/_DSC4289.jpg)

@@ -3,7 +3,6 @@ title: 勇闯泰兰德
 date: 2024-10-06 20:16:57
 tags:
 - 旅行
-- 《世界旅行》
 ---
 
 ![](/images/2026/Thailand/DSC06746.jpg)

@@ -108,7 +108,6 @@
 .category-controls button:focus-visible { outline: 2px solid #615749; outline-offset: -2px; }
 
 .photograph-timeline.post { padding: 0; }
-/* 画册和下面内容的间距，与总览页合集到文章列表的间距（.post 的 25px）一致 */
 #album-shelf + .photograph-timeline.post { padding-top: 25px; }
 .photograph-timeline .post-content {
   display: grid;
